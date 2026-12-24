@@ -11,11 +11,11 @@
         }
     ],
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "electrik/slate": "^3.0",
         "illuminate/support": "^12.0|^13.0",
         "juaniquillo/base-backend-component": "^0.1.0",
-        "juaniquillo/laravel-backend-component": "^0.12.0"
+        "juaniquillo/laravel-backend-component": "^0.13.0"
     },
     "require-dev": {
         "larastan/larastan": "^3.9",

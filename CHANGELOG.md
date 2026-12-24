@@ -2,7 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased]
+## [v0.4.0] - 2026-12-24
+
+- **Breaking:** require PHP `^8.4` (PHP 8.3 is no longer supported).
+- **Breaking:** require `juaniquillo/laravel-backend-component ^0.13.0`.
+- Modernize the source with Rector's PHP 8.4 rule set.
+
+## [v0.3.1] - 2026-11-12
 
 - Require `juaniquillo/laravel-backend-component ^0.12.0` and `juaniquillo/base-backend-component ^0.1.0` directly: `HasProps`, `IsThemeable`, base contracts (`BackendComponent`, `ContentComponent`, `PathComponent`, `PropsComponent`, `ThemeComponent`, `ThemeManager`, `AttributeBag`, `CompoundComponent`) and `isBackedEnum()`/`isComponent()` now resolve from the base package; Laravel-only pieces (`HasContent`, `HasPath`, `IsBackendComponent`, `DefaultAttributeBag`, theme managers, `CellBag`, `isCellBag()`, `StaticFactory`) stay on the Laravel package.
 - `SlateBackendComponent::toArray()` now matches the base `ComponentArray` shape (`name`, `component`, `attributes`, `contents`, `theme`, `path` via `getPathOnly()`, `settings`), as required by the base `BackendComponent` contract.
