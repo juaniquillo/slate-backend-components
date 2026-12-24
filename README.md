@@ -3,14 +3,14 @@
 [![CI](https://github.com/juaniquillo/slate-backend-components/actions/workflows/ci.yml/badge.svg)](https://github.com/juaniquillo/slate-backend-components/actions/workflows/ci.yml)
 [![Latest Version](https://img.shields.io/github/release/juaniquillo/slate-backend-components.svg)](https://github.com/juaniquillo/slate-backend-components/releases)
 [![License](https://img.shields.io/github/license/juaniquillo/slate-backend-components.svg)](LICENSE.md)
-[![PHP Version](https://img.shields.io/badge/php-%5E8.3-777bb4.svg)](https://www.php.net)
+[![PHP Version](https://img.shields.io/badge/php-%5E8.4-777bb4.svg)](https://www.php.net)
 [![Laravel](https://img.shields.io/badge/laravel-12%7C13-ff2d20.svg)](https://laravel.com)
 
 Build [Slate UI](https://github.com/electrikhq/slate) interfaces from PHP. This package lets you compose Slate components in backend code with content, attributes, props, and themes, and render them anywhere Blade renders.
 
 ## Requirements
 
-- PHP `^8.3`
+- PHP `^8.4`
 - Laravel `^12.0|^13.0`
 - [Slate](https://github.com/electrikhq/slate) `^3.0` (anonymous `<x-slate::*>` Blade components)
 
@@ -30,7 +30,7 @@ Slate styling ships with Slate itself (`resources/css/slate.css` + Tailwind v4 t
 
 ## Built on Laravel Backend Components
 
-This package is a Slate-flavored adapter over [juaniquillo/laravel-backend-component](https://packagist.org/packages/juaniquillo/laravel-backend-component) `^0.12.0`, which provides the Laravel rendering layer: theme managers, `CellBag`, and the generic `TableUtil`. Framework-agnostic state (attributes, contents, props, themes, paths, serialization) lives in [juaniquillo/base-backend-component](https://github.com/juaniquillo/base-backend-component), required directly.
+This package is a Slate-flavored adapter over [juaniquillo/laravel-backend-component](https://packagist.org/packages/juaniquillo/laravel-backend-component) `^0.13.0`, which provides the Laravel rendering layer: theme managers, `CellBag`, and the generic `TableUtil`. Framework-agnostic state (attributes, contents, props, themes, paths, serialization) lives in [juaniquillo/base-backend-component](https://github.com/juaniquillo/base-backend-component), required directly.
 
 What this package adds on top:
 
