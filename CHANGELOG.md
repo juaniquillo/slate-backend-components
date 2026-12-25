@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.4.1] - 2026-12-25
+
+- Require `juaniquillo/base-backend-component ^0.2.0` (constraint-only; no API changes).
+
 ## [v0.4.0] - 2026-12-24
 
 - **Breaking:** require PHP `^8.4` (PHP 8.3 is no longer supported).
