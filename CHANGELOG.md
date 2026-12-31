@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v0.5.0] - 2026-12-31
+
+### Added
+
+- Named-slot support on `SlateBackendComponent` (`setSlot()` / `getSlot()` / `setSlots()` / `addToSlot()`), via the upstream `SlotsComponent` contract and `HasSlots` traits (base `^0.3.0`, laravel `^0.14.0`); excluded from `toArray()` like props. Unlocks slot-based parts such as `dialog-content`'s `title`/`description`/`footer`.
+- Requires `juaniquillo/base-backend-component ^0.3.0` and `juaniquillo/laravel-backend-component ^0.14.0`.
+
 ## [v0.4.1] - 2026-12-25
 
 - Require `juaniquillo/base-backend-component ^0.2.0` (constraint-only; no API changes).

@@ -1,6 +1,6 @@
 ---
 name: slate-backend-development
-description: Build Slate UI components from PHP using the juaniquillo/slate-backend-components package — compose components via SlateComponentEnum, build overlays with SlateOverlayUtil, accordions and tabs with SlateAccordionUtil and SlateTabsUtil, build data tables with SlateUITableUtil, pass rich values with setProp, and apply Tailwind themes.
+description: Build Slate UI components from PHP using the juaniquillo/slate-backend-components package — compose components via SlateComponentEnum, build overlays with SlateOverlayUtil, accordions and tabs with SlateAccordionUtil and SlateTabsUtil, build data tables with SlateUITableUtil, pass rich values with setProp, fill named slots with setSlot, and apply Tailwind themes.
 ---
 
 # Slate Backend Development
@@ -13,6 +13,7 @@ Use this skill when building Slate UI from PHP backend code with this package:
 - Build accordions and tabs programmatically with `SlateAccordionUtil` and `SlateTabsUtil`
 - Build data tables programmatically with `SlateUITableUtil` and `CellBag`
 - Pass rich (non-scalar) values with `setProp()` / `setProps()`
+- Fill named slots (e.g. `dialog-content` title/description/footer) with `setSlot()` / `setSlots()`
 - Resolve themes from the consuming app's local views
 
 For engine mechanics (serialization, Blade pipeline, helpers), see the `backend-component` skill. For available component props (`variant`, `loading`, `showError`, …), see the [Slate components documentation](https://slate.electrik.dev/components).
@@ -160,6 +161,19 @@ $button = (new SlateBackendComponent(SlateComponentEnum::BUTTON))
 
 Props merge into the rendered output (winning over attributes on collision) but stay out of `toArray()`, keeping exports JSON-safe and round-trippable.
 
+## Named slots
+
+Components whose templates read named slots (for example `dialog-content`'s `title`, `description`, and `footer`) can be filled by name with `setSlot()` / `setSlots()`, or appended with `addToSlot()`:
+
+```php
+$dialog = (new SlateBackendComponent(SlateComponentEnum::DIALOG_CONTENT))
+    ->setSlot('title', 'Edit profile')
+    ->setSlot('footer', (new SlateBackendComponent(SlateComponentEnum::BUTTON))->setContent('Save'))
+    ->setContent('Form fields…');
+```
+
+Slot content accepts the same shapes as default content. Slots are runtime-only like props: they stay out of `toArray()` and are reapplied after deserialization when needed. (`SlateOverlayUtil` remains the sub-component-composition alternative for overlays.)
+
 ## Themes
 
 Apply Tailwind variants with `setTheme()` / `setThemes()`. Theme files live in the app's `resources/views/_themes/tailwind/` (one Blade file per group returning a variant array), resolved through the local theme factories. Slate's own styling ships with its CSS tokens — base themes only affect variants you set explicitly:
@@ -174,4 +188,5 @@ $button = SlateComponentFactory::make(SlateComponentEnum::BUTTON)
 - Always use `SlateComponentEnum` cases (206 available), never raw component name strings.
 - `SlateOverlayUtil` roots are `DIALOG`, `ALERT_DIALOG`, `SHEET`, and `DRAWER` only.
 - Rich values go through `setProp()` / `setProps()` — never `setAttribute()`, which is scalar-only by contract.
+- Slots are named content, not attributes: fill them with `setSlot()`, never `setAttribute()` — and they are runtime-only, excluded from `toArray()`.
 - Header columns belong inside the util-built `table-row` — never wrap them yourself.
