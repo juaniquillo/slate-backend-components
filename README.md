@@ -113,6 +113,19 @@ $button = (new SlateBackendComponent(SlateComponentEnum::BUTTON))
 
 Props merge into the rendered output (winning over attributes on collision) but stay out of `toArray()`, keeping exports JSON-safe and round-trippable.
 
+### Named slots
+
+Components whose templates read named slots (for example `dialog-content`'s `title`, `description`, and `footer`) can be filled with `setSlot()`, `setSlots()`, or appended with `addToSlot()`. Slots are runtime-only like props: they stay out of `toArray()`.
+
+```php
+$dialog = (new SlateBackendComponent(SlateComponentEnum::DIALOG_CONTENT))
+    ->setSlot('title', 'Edit profile')
+    ->setSlot('footer', (new SlateBackendComponent(SlateComponentEnum::BUTTON))->setContent('Save'))
+    ->setContent('Form fields…');
+```
+
+Note `SlateOverlayUtil` already composes dialog headers/footers from sub-components; slots are the direct alternative when you build the parts yourself.
+
 ### Tables
 
 `SlateUITableUtil` builds a complete `<x-slate::table>` tree from plain head/body arrays. Cells accept plain values, component instances, `CellBag` objects (for per-cell attributes), or `['content' => …, 'theme' => …, 'attributes' => …]` arrays:

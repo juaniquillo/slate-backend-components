@@ -10,15 +10,16 @@ use Illuminate\View\ComponentAttributeBag;
 use Juaniquillo\BackendComponents\Components\DefaultAttributeBag;
 use Juaniquillo\BackendComponents\Concerns\HasContent;
 use Juaniquillo\BackendComponents\Concerns\HasPath;
+use Juaniquillo\BackendComponents\Concerns\HasSlots;
 use Juaniquillo\BackendComponents\Concerns\IsBackendComponent;
 use Juaniquillo\BackendComponents\Themes\DefaultThemeManager;
 use Juaniquillo\BaseBackendComponent\Concerns\HasProps;
 use Juaniquillo\BaseBackendComponent\Concerns\IsThemeable;
-use Juaniquillo\BaseBackendComponent\Contracts\AttributeBag;
 use Juaniquillo\BaseBackendComponent\Contracts\BackendComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\ContentComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\PathComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\PropsComponent;
+use Juaniquillo\BaseBackendComponent\Contracts\SlotsComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\ThemeComponent;
 use Juaniquillo\BaseBackendComponent\Contracts\ThemeManager;
 
@@ -27,11 +28,12 @@ use function Juaniquillo\BaseBackendComponent\isBackedEnum;
 /**
  * @phpstan-import-type ComponentArray from BackendComponent
  */
-final class SlateBackendComponent implements BackendComponent, ContentComponent, Htmlable, PathComponent, PropsComponent, ThemeComponent
+final class SlateBackendComponent implements BackendComponent, ContentComponent, Htmlable, PathComponent, PropsComponent, SlotsComponent, ThemeComponent
 {
     use HasContent,
         HasPath,
         HasProps,
+        HasSlots,
         IsBackendComponent,
         IsThemeable;
 
@@ -63,7 +65,7 @@ final class SlateBackendComponent implements BackendComponent, ContentComponent,
         return $name;
     }
 
-    public function getAttributeBag(): AttributeBag
+    public function getAttributeBag(): DefaultAttributeBag
     {
         return new DefaultAttributeBag(
             $this->getAttributes(),
@@ -71,6 +73,7 @@ final class SlateBackendComponent implements BackendComponent, ContentComponent,
             $this->compileTheme(),
             $this->getComponentPath(),
             props: $this->getProps(),
+            slots: $this->processSlots(),
         );
     }
 
@@ -98,13 +101,15 @@ final class SlateBackendComponent implements BackendComponent, ContentComponent,
     public function toHtml(): string
     {
         $path = $this->getComponentPath();
-        $attributes = $this->getAttributeBag()->getAttributesAndProps();
+        $bag = $this->getAttributeBag();
+        $attributes = $bag->getAttributesAndProps();
         $attributeBag = new ComponentAttributeBag($attributes);
         $content = $this->processContent();
 
         return \view(self::UTILITY_VIEW)
             ->with('path', $path)
             ->with('attributes', $attributeBag)
+            ->with('slots', $bag->getSlots())
             ->with('content', $content)
             ->render();
     }
